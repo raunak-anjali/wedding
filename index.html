@@ -21,6 +21,7 @@
 @font-face{font-family:'Cormorant Garamond';font-weight:600;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Cormorant Garamond';font-weight:400;font-style:italic;src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Jost';font-weight:400;src:url(fonts/jost-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Tillana';font-weight:500;src:url(fonts/tillana-devanagari-500-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Jost';font-weight:500;src:url(fonts/jost-latin-500-normal.woff2) format('woff2');font-display:swap}
 
 :root{--mar:#7a2a3a;--rose:#b0505f;--ivory:#fdf6f2;--blush:#f7dcdc;--gold:#c9a24b;--ink:#4a2a2e;--soft:#8a6a6f}
@@ -66,11 +67,13 @@ h2.title{font-family:'Pinyon Script',cursive;font-weight:400;color:var(--mar);fo
 .name{font-family:'Pinyon Script',cursive;color:var(--mar);font-size:clamp(46px,14vw,60px);line-height:1.1}
 .fam{font-family:'Cormorant Garamond',serif;font-size:17px;line-height:1.55;margin-top:8px;color:var(--ink)}
 .amp{font-family:'Pinyon Script',cursive;color:var(--gold);font-size:48px;margin:16px 0 8px}
+.gp{font:italic 400 16px/1.45 'Cormorant Garamond',serif;color:#6a464b;margin-top:10px}
+.gp b{display:block;font-style:normal;font-weight:400;font-size:11px;letter-spacing:.22em;color:var(--rose);text-transform:uppercase;margin-bottom:2px}
 .swipe{margin-top:26px;font-size:11px;letter-spacing:.3em;color:var(--rose);animation:bob 2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
 
 /* ---------- events ---------- */
-.tabs{display:flex;justify-content:center;gap:6px;margin:2px 0 14px}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:2px 0 14px}
 .tab{border:1px solid #ecd0d3;background:#fff;color:var(--mar);border-radius:20px;padding:7px 13px;font:400 12.5px 'Jost',sans-serif;cursor:pointer;transition:.25s}
 .tab.on{background:var(--mar);color:#fff;border-color:var(--mar)}
 #car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -22px;padding:4px 22px 10px;scrollbar-width:none;scroll-behavior:smooth;overscroll-behavior-x:contain}
@@ -117,21 +120,16 @@ h2.title{font-family:'Pinyon Script',cursive;font-weight:400;color:var(--mar);fo
 .mini{font:500 12px 'Jost',sans-serif;border:1px solid #e6c2c6;color:var(--mar);background:#fff;border-radius:16px;padding:7px 12px;text-decoration:none;cursor:pointer}
 .mini.p{background:var(--mar);color:#fff;border-color:var(--mar)}
 
-/* ---------- rsvp ---------- */
-.f{text-align:left;margin-bottom:16px}
-.f label{display:block;font-size:11px;letter-spacing:.2em;color:var(--rose);margin-bottom:7px;text-transform:uppercase}
-.f input[type=text],.f textarea{width:100%;border:1px solid #ecd0d3;border-radius:14px;padding:14px;font:400 16px 'Cormorant Garamond',serif;background:#fff;color:var(--ink);outline:none}
-.f input:focus,.f textarea:focus{border-color:var(--mar)}
-.f textarea{min-height:92px;resize:none}
-.step{display:flex;align-items:center;background:#fff;border:1px solid #ecd0d3;border-radius:14px;overflow:hidden}
-.step button{width:52px;height:50px;border:0;background:#fff;font-size:22px;color:var(--mar);cursor:pointer}
-.step output{flex:1;text-align:center;font:600 20px 'Cormorant Garamond',serif}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1.5px solid #e6c2c6;background:#fff;color:var(--mar);border-radius:20px;padding:9px 15px;font:400 14px 'Jost',sans-serif;cursor:pointer;transition:.2s}
-.chip.on{background:var(--mar);color:#fff;border-color:var(--mar)}
-.chip.on:before{content:"✓ "}
-.note{font:italic 17px 'Cormorant Garamond',serif;color:var(--soft);margin:2px 8px 16px}
-#err{color:#b3261e;font-size:13px;min-height:18px;margin-bottom:6px}
+/* ---------- ganesh splash ---------- */
+#ganesh{position:absolute;inset:0;z-index:60;background:#f0e7de;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:opacity 1.1s ease,visibility 1.1s}
+#ganesh.out{opacity:0;visibility:hidden}
+#ganesh:before{content:"";position:absolute;left:0;right:0;top:0;height:112px;background:url(img/top.jpg) center top/cover}
+#ganesh:after{content:"";position:absolute;left:0;right:0;top:0;height:112px;background:linear-gradient(rgba(240,231,222,0) 35%,#f0e7de 100%)}
+#ganesh img{position:relative;z-index:1;width:min(74%,310px);height:auto;animation:gIn 1.8s ease both}
+@keyframes gIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+#ganesh .mantra{position:relative;z-index:1;font-family:'Tillana','Noto Sans Devanagari',serif;font-weight:500;font-size:clamp(19px,5.6vw,23px);line-height:1.9;color:var(--mar);margin-top:14px;padding:0 20px;opacity:0;animation:fUp 1.4s .9s ease forwards}
+@keyframes fUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#ganesh .skip{position:absolute;z-index:1;bottom:34px;font-size:10.5px;letter-spacing:.3em;color:var(--rose);opacity:.85}
 
 /* ---------- closing ---------- */
 #s-close{background:#f9e4e1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 26px 110px;text-align:center}
@@ -139,11 +137,13 @@ h2.title{font-family:'Pinyon Script',cursive;font-weight:400;color:var(--mar);fo
 #s-close:after{content:"";position:absolute;inset:0;background:rgba(253,246,242,.62)}
 #s-close>*{position:relative;z-index:2}
 #s-close .ra{font:400 13px 'Jost',sans-serif;letter-spacing:.5em;color:var(--rose);margin-bottom:12px}
-#s-close h2{font-size:clamp(38px,11vw,48px);line-height:1.2}
-#s-close .reg{font-size:11.5px;letter-spacing:.3em;color:var(--rose);margin:28px 0 10px}
-#s-close .fm{font:600 24px 'Cormorant Garamond',serif}
+#s-close h2{font-size:clamp(30px,9vw,38px);line-height:1.2;margin:8px 0 0}
+#s-close .reg{font-size:11.5px;letter-spacing:.3em;color:var(--rose);margin:22px 0 10px}
+#s-close .fm{font:600 23px 'Cormorant Garamond',serif}
+#s-close .nm{font:400 17px/1.55 'Cormorant Garamond',serif;color:var(--ink);margin-top:3px}
+#s-close .nms{font-size:clamp(40px,12vw,48px);line-height:1.1;color:var(--mar)}
 #s-close .fa{color:var(--gold);font:italic 20px 'Cormorant Garamond',serif;margin:2px 0}
-#s-close .btns{width:100%;margin-top:30px}
+#s-close .btns{width:100%;margin-top:26px}
 
 /* ---------- nav + music ---------- */
 #nav{position:absolute;left:0;right:0;bottom:0;z-index:20;height:calc(62px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-top:1px solid #efd7d7;display:flex;justify-content:space-around;transform:translateY(110%);transition:transform .6s ease}
@@ -162,6 +162,11 @@ h2.title{font-family:'Pinyon Script',cursive;font-weight:400;color:var(--mar);fo
 <body>
 <div id="backdrop"></div>
 <div id="app">
+  <div id="ganesh" role="button" aria-label="Continue">
+    <img src="img/ganesh.jpg" alt="Shri Ganesh">
+    <div class="mantra">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</div>
+    <div class="skip">TAP TO CONTINUE</div>
+  </div>
   <button id="mute" aria-label="Music on or off"></button>
   <div id="scroller" class="locked">
 
@@ -181,10 +186,12 @@ h2.title{font-family:'Pinyon Script',cursive;font-weight:400;color:var(--mar);fo
       <p class="blessing rv" style="--d:.1s">With the blessings of God and our loved ones, we are delighted to invite you to the wedding celebrations of</p>
       <div class="name rv" style="--d:.5s">Raunak Sharma</div>
       <div class="fam rv" style="--d:.9s">S/O Lt. Mrs. Premlata Tamarayat<br>Mr. Hiralal Tamarayat<br>Mrs. Twinkle Sharma<br>Lt. Mr. Sandeep Sharma</div>
-      <div class="amp rv" style="--d:1.2s">&amp;</div>
+      <div class="gp rv" style="--d:1.1s"><b>Grandson of</b>Lt. Dindyalji Tamarayat &amp; Lt. Durgadevi Tamarayat<br>Bhagwan Das &amp; Lt. Shaila Rani Sharma</div>
+      <div class="amp rv" style="--d:1.3s">&amp;</div>
       <div class="name rv" style="--d:1.5s">Anjali Sharma</div>
       <div class="fam rv" style="--d:1.9s">D/O Mrs. Binita Sharma<br>Lt. Mr. Ravi Shankar Sharma</div>
-      <div class="swipe rv" style="--d:2.3s">SWIPE UP ⌃</div>
+      <div class="gp rv" style="--d:2.1s"><b>Granddaughter of</b>Lt. Sawermalji Sharma &amp; Lt. Durga Devi Sharma</div>
+      <div class="swipe rv" style="--d:2.5s">SWIPE UP ⌃</div>
     </section>
 
     <!-- 3 · EVENTS -->
@@ -217,29 +224,17 @@ h2.title{font-family:'Pinyon Script',cursive;font-weight:400;color:var(--mar);fo
       <div id="venues"></div>
     </section>
 
-    <!-- 6 · RSVP -->
-    <section id="s-rsvp" class="inner">
-      <h2 class="title rv">Will you join us?</h2>
-      <div class="f rv"><label for="rName">Your name</label><input type="text" id="rName" placeholder="Type your name" autocomplete="name"></div>
-      <div class="f rv"><label>Number of guests</label>
-        <div class="step"><button type="button" id="gm" aria-label="Fewer">−</button><output id="gn">2</output><button type="button" id="gp" aria-label="More">+</button></div></div>
-      <div class="f rv"><label>I will attend</label><div class="chips" id="chips"></div></div>
-      <div class="f rv"><label for="rWish">A wish for the couple (optional)</label><textarea id="rWish" placeholder="Write your blessings…"></textarea></div>
-      <p class="note rv">Your reply opens in WhatsApp, ready to send to the family.</p>
-      <div id="err"></div>
-      <div class="btns rv" style="padding:0"><button class="pill pri" id="send" style="padding:16px">💬 Send RSVP on WhatsApp</button></div>
-    </section>
-
-    <!-- 7 · CLOSING -->
+    <!-- 6 · CLOSING -->
     <section id="s-close">
       <div class="ra rv">R&nbsp;&nbsp;A</div>
-      <h2 class="title rv" style="--d:.2s">Your presence will make our celebration complete</h2>
-      <div class="serif rv" style="--d:.5s;font-style:italic;font-size:21px;margin-top:6px">Two Hearts, One Soul.</div>
-      <div class="reg rv" style="--d:.7s">WARM REGARDS</div>
-      <div class="fm rv" style="--d:.8s">Tamarayat Family</div>
+      <div class="name nms rv" style="--d:.15s">Raunak Sharma<br>&amp; Anjali Sharma</div>
+      <div class="serif rv" style="--d:.3s;font-style:italic;font-size:20px;margin-top:6px">Two Hearts, One Soul.</div>
+      <h2 class="title rv" style="--d:.45s">Your presence will make our celebration complete</h2>
+      <div class="reg rv" style="--d:.6s">WARM REGARDS</div>
+      <div class="rv" style="--d:.7s"><div class="fm">Tamarayat Family</div><div class="nm">Nandlal ji · Deepak · Narayan · Arun · Shivshankar · Naresh · Amit<br>&amp; whole family</div></div>
       <div class="fa rv" style="--d:.8s">&amp;</div>
-      <div class="fm rv" style="--d:.8s">Sharma Family</div>
-      <div class="btns rv" style="--d:1s"><button class="pill pri" id="share">↗ Share invitation</button><button class="pill sec" id="again">↻ Watch again</button></div>
+      <div class="rv" style="--d:.9s"><div class="fm">Sharma Family</div><div class="nm">Sevakram ji · Ramesh Chandra · Prem · Saksham<br>&amp; whole family</div></div>
+      <div class="btns rv" style="--d:1.1s"><button class="pill pri" id="share">↗ Share invitation</button><button class="pill sec" id="again">↻ Watch again</button></div>
       <div class="petals" id="petals2"></div>
     </section>
   </div>
@@ -249,7 +244,6 @@ h2.title{font-family:'Pinyon Script',cursive;font-weight:400;color:var(--mar);fo
     <button data-go="s-events"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Events</button>
     <button data-go="s-count"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Countdown</button>
     <button data-go="s-find"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Find us</button>
-    <button data-go="s-rsvp"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>RSVP</button>
   </nav>
   <div id="toast"></div>
   <audio id="music" loop preload="none"></audio>
@@ -262,7 +256,6 @@ h2.title{font-family:'Pinyon Script',cursive;font-weight:400;color:var(--mar);fo
    ===================================================================== */
 const CONFIG = {
   coupleShort: "Raunak & Anjali",
-  whatsapp: "919051642935",                    // RSVP number with country code, digits only, e.g. "919876543210". Empty = guest picks a contact.
   music: "audio/music.mp3",           // set to "" for no music
   venues: {
     shagun:  { name: "Shagun Banquet",  addr: "3rd Floor, VIP Road, Opp. Big Bazar, Raghunathpur, Baguiati, Kolkata",
@@ -273,10 +266,11 @@ const CONFIG = {
                map: "https://maps.app.goo.gl/Sjhf5X86oX94kUkW9" }
   },
   events: [
-    { id: "tilak",   title: "Tilak",             date: "2026-12-06", time: "15:00", venue: "shagun",  bg: "#f6e2da", img: "img/tilak.jpg" },
+    { id: "tilak",   title: "Tilak",             date: "2026-12-06", time: "16:00", venue: "shagun",  bg: "#f6e2da", img: "img/tilak.jpg" },
     { id: "mehndi",  title: "Mehndi",            date: "2026-12-07", time: "11:00", onwards: true, venue: "bhawani", bg: "#e6efd8", img: "img/mehndi.jpg" },
     { id: "haldi",   title: "Haldi",             date: "2026-12-09", time: "08:00", until: "10:00", venue: "bhawani", bg: "#f7efc4", img: "img/haldi.jpg" },
-    { id: "wedding", title: "Wedding Ceremony",  date: "2026-12-09", time: "16:00", venue: "moli",    bg: "#f8d9dc", img: "img/wedding.jpg", main: true }
+    { id: "nikasi",  title: "Nikasi",            date: "2026-12-09", time: "16:00", venue: "bhawani", bg: "#fbe6cf", img: "img/nikasi.jpg", main: true },
+    { id: "wedding", title: "Wedding Ceremony",  date: "2026-12-09", time: "",      venue: "moli",    bg: "#f8d9dc", img: "img/wedding.jpg", note: "Following the Nikasi", short: "After Nikasi" }
   ]
 };
 /* ===================================================================== */
@@ -287,7 +281,7 @@ const ord = n => n + (n%10===1&&n!==11?"st":n%10===2&&n!==12?"nd":n%10===3&&n!==
 const dLabel = d => { const [y,m,dd] = d.split("-").map(Number); return ord(dd)+" "+MONTHS[m-1]; };
 const tLabel = t => { if(!t) return "Time to be shared soon"; let [h,m]=t.split(":").map(Number); const ap=h>=12?"pm":"am"; h=h%12||12; return h+":"+String(m).padStart(2,"0")+" "+ap; };
 const dShort = d => { const [y,m,dd]=d.split("-").map(Number); return dd+" "+MONTHS[m-1].slice(0,3); };
-const shortWhen = e => dShort(e.date)+" · "+(e.time?timeText(e):"Time TBA");
+const shortWhen = e => dShort(e.date)+" · "+(e.time?timeText(e):(e.short||"Time TBA"));
 const timeText = e => !e.time ? "" : e.onwards ? tLabel(e.time)+" onwards" : e.until ? tLabel(e.time)+" – "+tLabel(e.until) : tLabel(e.time);
 const main = CONFIG.events.find(e=>e.main) || CONFIG.events[CONFIG.events.length-1];
 const istDate = (d,t) => { const [y,m,dd]=d.split("-").map(Number); const [h,mi]=(t||"00:00").split(":").map(Number); return new Date(Date.UTC(y,m-1,dd,h,mi)-5.5*3600e3); };
@@ -296,7 +290,7 @@ function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on
 
 /* guest name from link: ?guest=Priya%20and%20family */
 const guest = (new URLSearchParams(location.search).get("guest")||"").trim().slice(0,40);
-if (guest) { const d=$("#dear"); d.textContent="Dear "+guest; d.classList.add("on"); $("#rName").value=guest; }
+if (guest) { const d=$("#dear"); d.textContent="Dear "+guest; d.classList.add("on"); }
 
 /* petals */
 function petals(el){ if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
@@ -313,7 +307,7 @@ CONFIG.events.forEach((e,i)=>{
     <div class="pic" style="background-image:url(${e.img})"></div>
     <div class="ename">${e.title}</div>
     <div class="when">${dLabel(e.date)}${e.time?" · "+timeText(e):""}</div>
-    ${e.time?"":'<div class="serif" style="font-style:italic;color:#8a6a6f;margin:-4px 0 6px">Time to be shared soon</div>'}
+    ${e.time?"":'<div class="serif" style="font-style:italic;color:#8a6a6f;margin:-4px 0 6px">'+(e.note||"Time to be shared soon")+'</div>'}
     <div class="where"><b>${v.name}</b>${v.addr}</div>
     <div class="btns"><a class="pill pri" href="${v.map}" target="_blank" rel="noopener">📍 Directions</a><button class="pill sec" data-cal="${i}">📅 Add to calendar</button></div>
   </article>`);
@@ -332,7 +326,7 @@ function downloadICS(list){
     L.push("BEGIN:VEVENT","UID:"+e.id+"-"+e.date+"@raunak-anjali","DTSTAMP:"+icsStamp(new Date()));
     if(e.time){ const s=istDate(e.date,e.time); const en=e.until?istDate(e.date,e.until):new Date(s.getTime()+3*3600e3); L.push("DTSTART:"+icsStamp(s),"DTEND:"+icsStamp(en)); }
     else { const s=e.date.replace(/-/g,""); const n=new Date(Date.UTC(...e.date.split("-").map((x,i)=>i===1?x-1:+x))+864e5); L.push("DTSTART;VALUE=DATE:"+s,"DTEND;VALUE=DATE:"+n.toISOString().slice(0,10).replace(/-/g,"")); }
-    L.push("SUMMARY:"+esc(e.title+" · "+CONFIG.coupleShort),"LOCATION:"+esc(v.name+", "+v.addr),"DESCRIPTION:"+esc("Directions: "+v.map+(e.time?(e.onwards?"\nStarts at "+tLabel(e.time)+" onwards.":""):"\nTiming will be shared by the family.")),"END:VEVENT"); });
+    L.push("SUMMARY:"+esc(e.title+" · "+CONFIG.coupleShort),"LOCATION:"+esc(v.name+", "+v.addr),"DESCRIPTION:"+esc("Directions: "+v.map+(e.time?(e.onwards?"\nStarts at "+tLabel(e.time)+" onwards.":""):"\n"+(e.note||"Timing will be shared by the family."))),"END:VEVENT"); });
   L.push("END:VCALENDAR");
   const blob=new Blob([L.join("\r\n")],{type:"text/calendar;charset=utf-8"}), a=document.createElement("a");
   a.href=URL.createObjectURL(blob); a.download=(list.length>1?"Raunak-Anjali-wedding":list[0].id)+".ics"; document.body.appendChild(a); a.click(); a.remove(); toast("Calendar file ready — open it to save");
@@ -340,7 +334,7 @@ function downloadICS(list){
 $("#saveAll").onclick=()=>downloadICS(CONFIG.events);
 
 /* countdown */
-$("#cdTitle").textContent=dLabel(main.date)+" · "+tLabel(main.time);
+$("#cdTitle").textContent=main.title+" · "+dLabel(main.date)+" · "+tLabel(main.time);
 $("#sched").innerHTML=CONFIG.events.map(e=>`<div class="${e.main?"main":""}"><i></i><small>${shortWhen(e)}</small><em>${e.title.replace(" Ceremony","")}</em></div>`).join("");
 const target=istDate(main.date,main.time), pad=n=>String(n).padStart(2,"0"), last={};
 function setNum(id,v){ const el=$("#cd-"+id); if(last[id]!==v){ el.textContent=v; if(last[id]!==undefined){ el.classList.remove("flip"); void el.offsetWidth; el.classList.add("flip"); } last[id]=v; } }
@@ -358,21 +352,6 @@ $("#venues").innerHTML=vIds.map((id,i)=>{ const v=CONFIG.venues[id], ev=CONFIG.e
 document.addEventListener("click",ev=>{ const b=ev.target.closest("[data-copy]"); if(!b) return; const v=CONFIG.venues[b.dataset.copy], txt=v.name+", "+v.addr;
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Address copied")).catch(()=>{ const t=document.createElement("textarea"); t.value=txt; document.body.appendChild(t); t.select(); try{document.execCommand("copy");toast("Address copied");}catch(e){} t.remove(); }); });
 
-/* RSVP */
-let guests=2; const chosen=new Set(CONFIG.events.map(e=>e.id));
-$("#chips").innerHTML=CONFIG.events.map(e=>`<button type="button" class="chip on" data-id="${e.id}">${e.title.replace(" Ceremony","")}</button>`).join("");
-$("#chips").addEventListener("click",ev=>{ const c=ev.target.closest(".chip"); if(!c) return; c.classList.toggle("on"); c.classList.contains("on")?chosen.add(c.dataset.id):chosen.delete(c.dataset.id); });
-$("#gm").onclick=()=>{ guests=Math.max(1,guests-1); $("#gn").textContent=guests; };
-$("#gp").onclick=()=>{ guests=Math.min(15,guests+1); $("#gn").textContent=guests; };
-$("#send").onclick=()=>{ const name=$("#rName").value.trim(), err=$("#err"); err.textContent="";
-  if(!name){ err.textContent="Please type your name."; $("#rName").focus(); return; }
-  if(!chosen.size){ err.textContent="Please pick at least one event."; return; }
-  const evs=CONFIG.events.filter(e=>chosen.has(e.id)).map(e=>e.title.replace(" Ceremony","")+" ("+dLabel(e.date)+")").join(", ");
-  const wish=$("#rWish").value.trim();
-  const msg=`Hello! This is ${name}. I will be joining ${CONFIG.coupleShort}'s celebrations — ${evs} — with ${guests} guest${guests>1?"s":""} in total.`+(wish?`\n\nMy wishes for you both: ${wish}`:"");
-  const num=(CONFIG.whatsapp||"").replace(/\D/g,"");
-  window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg),"_blank"); };
-
 /* closing */
 $("#share").onclick=async()=>{ const data={title:CONFIG.coupleShort+" · Wedding Invitation",text:"You are invited to the wedding celebrations of "+CONFIG.coupleShort+" 💌",url:pubUrl()};
   try{ if(navigator.share){ await navigator.share(data); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
@@ -385,6 +364,10 @@ const icoOn='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M1
 function syncMute(){ mute.innerHTML=audio.paused?icoOff:icoOn; }
 mute.onclick=()=>{ audio.paused?audio.play().catch(()=>{}):audio.pause(); syncMute(); };
 audio.addEventListener("play",syncMute); audio.addEventListener("pause",syncMute);
+
+/* Ganesh intro: shows first, fades after a few seconds or on tap */
+const gan=$("#ganesh"); let ganTimer=setTimeout(()=>gan.classList.add("out"),5200);
+gan.addEventListener("click",()=>{ clearTimeout(ganTimer); gan.classList.add("out"); });
 
 /* open + navigation */
 $("#openBtn").onclick=()=>{
