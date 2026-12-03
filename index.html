@@ -34,10 +34,12 @@ body{background:#ecd9d4;font-family:'Jost',system-ui,sans-serif;color:var(--ink)
 /* page shell: phone-width column, centred on large screens */
 #backdrop{position:fixed;inset:0;background:url(img/cover.jpg) center/cover;filter:blur(28px) saturate(1.1);transform:scale(1.15);opacity:.8}
 #app{position:relative;width:min(100vw,460px);height:100dvh;margin:0 auto;background:var(--ivory);overflow:hidden;box-shadow:0 0 60px rgba(90,30,40,.35)}
-#scroller{height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y proximity;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#scroller{height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #scroller.locked{overflow:hidden}
-section{position:relative;min-height:100dvh;scroll-snap-align:start;overflow:hidden}
-section.inner{padding:104px 22px 96px;text-align:center;background:var(--ivory)}
+section{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+.fit{width:100%}
+.fit-in{display:flow-root;transform-origin:top center}
+section.inner{padding:clamp(84px,13dvh,104px) 22px 84px;text-align:center;background:var(--ivory);display:flex;flex-direction:column;justify-content:center}
 section.inner:before{content:"";position:absolute;left:0;right:0;top:0;height:112px;background:url(img/top.jpg) center top/cover;z-index:0}
 section.inner:after{content:"";position:absolute;left:0;right:0;top:0;height:112px;background:linear-gradient(rgba(253,246,242,0) 35%,var(--ivory) 100%);z-index:0}
 section.inner>*{position:relative;z-index:1}
@@ -73,13 +75,13 @@ h2.title{font-family:'Pinyon Script',cursive;font-weight:400;color:var(--mar);fo
 @keyframes bob{50%{transform:translateY(6px)}}
 
 /* ---------- events ---------- */
-.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:2px 0 14px}
-.tab{border:1px solid #ecd0d3;background:#fff;color:var(--mar);border-radius:20px;padding:7px 13px;font:400 12.5px 'Jost',sans-serif;cursor:pointer;transition:.25s}
+.tabs{display:flex;justify-content:center;gap:5px;margin:2px 0 14px}
+.tab{border:1px solid #ecd0d3;background:#fff;color:var(--mar);border-radius:20px;padding:7px 10px;font:400 12px 'Jost',sans-serif;cursor:pointer;transition:.25s}
 .tab.on{background:var(--mar);color:#fff;border-color:var(--mar)}
-#car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -22px;padding:4px 22px 10px;scrollbar-width:none;scroll-behavior:smooth;overscroll-behavior-x:contain}
+#car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:44px;margin:-12px -22px -20px;padding:16px 22px 30px;scrollbar-width:none;scroll-behavior:smooth;overscroll-behavior-x:contain}
 #car::-webkit-scrollbar{display:none}
-.card{flex:0 0 100%;scroll-snap-align:center;border-radius:26px;background:var(--bg);box-shadow:0 12px 30px rgba(120,50,60,.22);overflow:hidden;text-align:center;padding-bottom:16px}
-.card .pic{height:min(300px,38dvh);background-size:cover;background-position:center bottom;border-radius:0 0 90px 90px/0 0 40px 40px;position:relative}
+.card{flex:0 0 100%;scroll-snap-align:center;border-radius:26px;background:var(--bg);box-shadow:0 10px 18px -8px rgba(120,50,60,.35);overflow:hidden;text-align:center;padding-bottom:16px}
+.card .pic{height:min(300px,31dvh);background-size:cover;background-position:center top;border-radius:0 0 90px 90px/0 0 40px 40px;position:relative}
 .card .pic:after{content:"";position:absolute;inset:0;border-bottom:5px solid #fff;border-radius:inherit}
 .card .ename{font-family:'Pinyon Script',cursive;font-size:42px;color:var(--mar);margin-top:10px;line-height:1.1}
 .card .when{font:500 13px 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);margin:4px 0 8px}
@@ -132,7 +134,7 @@ h2.title{font-family:'Pinyon Script',cursive;font-weight:400;color:var(--mar);fo
 #ganesh .skip{position:absolute;z-index:1;bottom:34px;font-size:10.5px;letter-spacing:.3em;color:var(--rose);opacity:.85}
 
 /* ---------- closing ---------- */
-#s-close{background:#f9e4e1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 26px 110px;text-align:center}
+#s-close{background:#f9e4e1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 26px 84px;text-align:center}
 #s-close:before{content:"";position:absolute;inset:-20px;background:url(img/cover.jpg) center/cover;filter:blur(26px);opacity:.5}
 #s-close:after{content:"";position:absolute;inset:0;background:rgba(253,246,242,.62)}
 #s-close>*{position:relative;z-index:2}
@@ -379,6 +381,21 @@ $("#openBtn").onclick=()=>{
 $$("#nav [data-go]").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:"smooth"}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); const id=e.target.id; $$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===id)); } }),{root:$("#scroller"),threshold:.35});
 $$("section").forEach(s=>io.observe(s));
+
+/* keep every page fully inside the screen: if a page's content is taller than the space available, shrink it to fit (never cut off) */
+function fitPages(){
+  $$("section").forEach(s=>{
+    if(s.id==="s-open") return;
+    let f=s.querySelector(":scope>.fit");
+    if(!f){ f=document.createElement("div"); f.className="fit"; const i=document.createElement("div"); i.className="fit-in";
+      [...s.children].filter(c=>!c.classList.contains("petals")).forEach(c=>i.appendChild(c)); f.appendChild(i); s.insertBefore(f,s.firstChild); }
+    const i=f.firstElementChild; i.style.transform="none"; f.style.height="auto";
+    const cs=getComputedStyle(s), avail=s.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom), h=i.offsetHeight, k=Math.min(1,avail/h);
+    f.style.height=(h*k)+"px"; i.style.transform=k<1?"scale("+k+")":"none";
+  });
+}
+fitPages(); addEventListener("resize",fitPages); addEventListener("orientationchange",()=>setTimeout(fitPages,300));
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitPages); addEventListener("load",fitPages);
 </script>
 </body>
 </html>
